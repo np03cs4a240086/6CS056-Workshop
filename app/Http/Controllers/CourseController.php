@@ -15,9 +15,7 @@ class CourseController extends Controller
             ? Course::latest()->get()
             : $request->user()->courses()->latest()->get();
 
-        return view('course.list', [
-            'courses' => $courses,
-        ]);
+        return view('course.list', ['courses' => $courses]);
     }
 
     public function create()
@@ -31,8 +29,7 @@ class CourseController extends Controller
 
         $course = $request->user()->courses()->create($validated);
 
-        return redirect()
-            ->route('courses.index')
+        return redirect()->route('courses.index')
             ->with('success', "Course {$course->name} created successfully!");
     }
 
@@ -56,8 +53,7 @@ class CourseController extends Controller
 
         $course->update($request->validate($this->rules()));
 
-        return redirect()
-            ->route('courses.show', $course)
+        return redirect()->route('courses.show', $course)
             ->with('success', 'Course updated successfully!');
     }
 
@@ -67,8 +63,7 @@ class CourseController extends Controller
 
         $course->delete();
 
-        return redirect()
-            ->route('courses.index')
+        return redirect()->route('courses.index')
             ->with('success', 'Course deleted successfully!');
     }
 
