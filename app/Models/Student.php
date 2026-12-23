@@ -13,4 +13,18 @@ class Student extends Model
         'address',
         'date_of_birth',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'date_of_birth' => 'date',
+        ];
+    }
+
+    protected function getAgeAttribute(): ?int
+    {
+        return $this->date_of_birth
+            ? $this->date_of_birth->age
+            : null;
+    }
 }
