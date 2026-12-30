@@ -1,51 +1,37 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Student</title>
-</head>
-<body>
+<x-layouts.app title="Create Student">
 
-    <h1>Add New Student</h1>
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">
+            Add Student
+        </h1>
 
-    @if($errors->any())
-    <div>
-        <h3>Please fix the following errors:</h3>
-        <ul>
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
+        <p class="mt-1 text-sm text-gray-500">
+            Enter the student's information below.
+        </p>
     </div>
-@endif
 
-    <form action="/students" method="POST">
-        @csrf
+    <div class="max-w-2xl rounded-lg border border-gray-200 bg-white p-5 sm:p-8 shadow-sm">
 
-        <label>Name:</label>
-        <input type="text" name="name" value="{{ old('name') }}" required>
-        <br><br>
+        <form action="{{ route('students.store') }}" method="POST">
 
-        <label>Email:</label>
-        <input type="email" name="email" value="{{ old('email') }}" required>
-        <br><br>
+            @csrf
 
-        <label>Phone:</label>
-        <input type="text" name="phone" value="{{ old('phone') }}" required>
-        <br><br>
+            <x-students.form :student="new \App\Models\Student()" />
 
-        <label>Address:</label>
-        <textarea name="address">{{ old('address') }}</textarea>
-        <br><br>
+            <div class="flex flex-wrap gap-3 mt-6">
+                <button type="submit"
+                        class="rounded-md bg-blue-600 px-5 py-2.5 text-white font-medium hover:bg-blue-700 transition">
+                    Create Student
+                </button>
 
-        <label>Date of Birth:</label>
-        <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}">
-        <br><br>
+                <a href="{{ route('students.index') }}"
+                   class="rounded-md border border-gray-300 px-5 py-2.5 text-gray-700 hover:bg-gray-100 transition">
+                    Cancel
+                </a>
+            </div>
 
-        <button type="submit">Add Student</button>
-    </form>
+        </form>
 
-    <br>
-    <a href="/students">Back to Students</a>
+    </div>
 
-</body>
-</html>
+</x-layouts.app>
